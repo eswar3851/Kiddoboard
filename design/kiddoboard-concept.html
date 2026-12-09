@@ -1,0 +1,174 @@
+<style>
+#kiddo-concept { color-scheme:light dark; --kb-bg:light-dark(#f6f5fa,#171821); --kb-surface:light-dark(#ffffff,#242630); --kb-ink:light-dark(#262740,#efedf8); --kb-muted:light-dark(#65667c,#b9bbcb); --kb-line:light-dark(#e8e7f0,#3b3d4b); --kb-purple:light-dark(#5e4bb8,#c2b4ff); --kb-soft:light-dark(#ebe6ff,#393150); --kb-mint:light-dark(#e3f2e9,#263e36); --kb-mint-ink:light-dark(#255c48,#b0e2c8); --kb-gold:light-dark(#fcf0cc,#473b22); --kb-gold-ink:light-dark(#74560c,#f7dc91); font:16px/1.5 'Segoe UI',Roboto,Arial,sans-serif; color:var(--kb-ink); }
+#kiddo-concept * { box-sizing:border-box; }
+#kiddo-concept button,#kiddo-concept input,#kiddo-concept select { font:inherit; }
+#kiddo-concept button { cursor:pointer; min-height:48px; border:0; border-radius:14px; padding:10px 16px; color:var(--kb-ink); background:var(--kb-bg); }
+#kiddo-concept button:focus-visible,#kiddo-concept input:focus-visible,#kiddo-concept select:focus-visible { outline:3px solid var(--kb-purple); outline-offset:3px; }
+#kiddo-concept button:disabled { opacity:.6; cursor:default; }
+#kiddo-concept .kb-app { background:var(--kb-bg); border:1px solid var(--kb-line); border-radius:26px; overflow:hidden; }
+#kiddo-concept .kb-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:22px 28px; padding-right:100px; background:var(--kb-surface); border-bottom:1px solid var(--kb-line); }
+#kiddo-concept .kb-brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:750; letter-spacing:-.8px; }
+#kiddo-concept .kb-brandmark { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:var(--kb-soft); color:var(--kb-purple); }
+#kiddo-concept .kb-caption { font-size:12px; color:var(--kb-muted); letter-spacing:1.1px; text-transform:uppercase; }
+#kiddo-concept .kb-profile { display:flex; align-items:center; gap:10px; }
+#kiddo-concept .kb-avatar { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--kb-gold); font-size:26px; }
+#kiddo-concept .kb-shell { display:grid; grid-template-columns:170px minmax(0,1fr); min-height:650px; }
+#kiddo-concept .kb-side { display:flex; flex-direction:column; gap:8px; padding:25px 14px; background:var(--kb-surface); border-right:1px solid var(--kb-line); }
+#kiddo-concept .kb-side button { display:flex; align-items:center; gap:12px; text-align:left; background:transparent; color:var(--kb-muted); }
+#kiddo-concept .kb-side button[aria-pressed=true] { background:var(--kb-soft); color:var(--kb-purple); font-weight:650; }
+#kiddo-concept .kb-side .kb-parent { margin-top:auto; border-top:1px solid var(--kb-line); border-radius:0; padding-top:20px; }
+#kiddo-concept .kb-main { padding:28px; min-width:0; }
+#kiddo-concept h1 { font-size:28px; line-height:1.2; margin:0 0 8px; letter-spacing:-.8px; }
+#kiddo-concept h2 { font-size:18px; line-height:1.35; margin:0; }
+#kiddo-concept h3 { font-size:16px; margin:0; }
+#kiddo-concept p { margin:0; }
+#kiddo-concept small { font-size:13px; }
+#kiddo-concept .kb-muted { color:var(--kb-muted); }
+#kiddo-concept .kb-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+#kiddo-concept .kb-columns { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:20px; align-items:start; }
+#kiddo-concept .kb-hero { display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--kb-soft); border-radius:22px; padding:22px; margin-bottom:24px; }
+#kiddo-concept .kb-hero h2 { color:var(--kb-purple); font-size:21px; margin:5px 0 8px; }
+#kiddo-concept .kb-hero p { color:var(--kb-ink); font-size:14px; }
+#kiddo-concept .kb-art { font-size:64px; line-height:1.2; flex:0 0 auto; filter:drop-shadow(0 8px 10px #00000012); }
+#kiddo-concept .kb-track { height:8px; background:light-dark(#d9d1f5,#52486c); border-radius:8px; overflow:hidden; margin-top:18px; }
+#kiddo-concept .kb-fill { height:100%; background:var(--kb-purple); border-radius:8px; transition:width 180ms ease; }
+#kiddo-concept .kb-section-label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+#kiddo-concept .kb-list { display:grid; gap:10px; }
+#kiddo-concept .kb-chore { display:flex; align-items:center; gap:12px; padding:16px; background:var(--kb-surface); border-radius:18px; flex-wrap:wrap; }
+#kiddo-concept .kb-taskicon { width:43px; height:43px; flex:0 0 auto; display:grid; place-items:center; background:var(--kb-bg); border-radius:14px; font-size:25px; }
+#kiddo-concept .kb-taskbody { flex:1; min-width:120px; }
+#kiddo-concept .kb-taskbody small { display:block; margin-top:4px; color:var(--kb-muted); }
+#kiddo-concept .kb-action { color:var(--kb-purple); background:var(--kb-soft); font-size:14px; }
+#kiddo-concept .kb-primary { background:var(--kb-purple); color:var(--kb-bg); font-weight:650; }
+#kiddo-concept .kb-status { font-size:12px; font-weight:600; color:var(--kb-mint-ink); background:var(--kb-mint); border-radius:8px; padding:4px 8px; display:inline-block; }
+#kiddo-concept .kb-pending { color:var(--kb-gold-ink); background:var(--kb-gold); }
+#kiddo-concept .kb-wallet { background:var(--kb-gold); border-radius:22px; padding:22px; color:var(--kb-gold-ink); }
+#kiddo-concept .kb-balance { font-size:44px; line-height:1.2; font-weight:750; letter-spacing:-1.5px; margin-top:14px; font-variant-numeric:tabular-nums; }
+#kiddo-concept .kb-wallet button { margin-top:16px; background:light-dark(#fff9e9,#302a1e); color:var(--kb-gold-ink); width:100%; font-size:14px; }
+#kiddo-concept .kb-note { background:var(--kb-mint); color:var(--kb-mint-ink); padding:20px; border-radius:20px; margin-top:16px; font-size:14px; }
+#kiddo-concept .kb-note strong { display:block; margin:6px 0; }
+#kiddo-concept .kb-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:22px; }
+#kiddo-concept .kb-days button { padding:12px 3px; background:var(--kb-surface); font-size:13px; }
+#kiddo-concept .kb-days button[aria-pressed=true] { background:var(--kb-purple); color:var(--kb-bg); }
+#kiddo-concept .kb-days b { display:block; font-size:20px; margin:5px 0; }
+#kiddo-concept .kb-ledger { background:var(--kb-surface); padding:20px; border-radius:20px; margin-top:20px; }
+#kiddo-concept .kb-entry { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 0; border-bottom:1px solid var(--kb-line); }
+#kiddo-concept .kb-entry:last-child { border:0; }
+#kiddo-concept .kb-entry small { display:block; color:var(--kb-muted); }
+#kiddo-concept .kb-empty { padding:30px 16px; background:var(--kb-surface); border-radius:18px; text-align:center; color:var(--kb-muted); }
+#kiddo-concept .kb-form { display:grid; gap:14px; padding:22px; background:var(--kb-surface); border-radius:20px; margin-bottom:20px; }
+#kiddo-concept .kb-form label { display:grid; gap:6px; font-size:14px; }
+#kiddo-concept .kb-form input,#kiddo-concept .kb-form select { min-height:48px; width:100%; min-width:0; padding:10px; color:var(--kb-ink); background:var(--kb-bg); border:1px solid var(--kb-line); border-radius:10px; }
+#kiddo-concept .kb-formrow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+#kiddo-concept .kb-demo { padding:12px 24px; border-top:1px solid var(--kb-line); font-size:12px; color:var(--kb-muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+#kiddo-concept .kb-live { font-size:13px; color:var(--kb-purple); min-height:22px; margin-top:16px; }
+#kiddo-concept [hidden] { display:none !important; }
+#kiddo-concept svg { flex-shrink:0; }
+@media(max-width:850px) { #kiddo-concept .kb-columns { grid-template-columns:1fr; } #kiddo-concept .kb-aside { display:grid; grid-template-columns:1fr 1fr; gap:14px; } #kiddo-concept .kb-note { margin-top:0; } #kiddo-concept .kb-shell { grid-template-columns:140px minmax(0,1fr); } #kiddo-concept .kb-main { padding:22px; } }
+@media(max-width:580px) { #kiddo-concept .kb-top { padding:18px; padding-right:85px; } #kiddo-concept .kb-shell { display:flex; flex-direction:column; } #kiddo-concept .kb-side { flex-direction:row; flex-wrap:wrap; padding:8px; border-right:0; border-bottom:1px solid var(--kb-line); gap:4px; } #kiddo-concept .kb-side button { gap:5px; padding:8px 9px; font-size:13px; flex:1; justify-content:center; } #kiddo-concept .kb-side .kb-parent { margin-top:0; border:0; border-radius:14px; padding-top:8px; } #kiddo-concept .kb-side svg { display:none; } #kiddo-concept .kb-main { padding:18px 14px; } #kiddo-concept .kb-aside { grid-template-columns:1fr; } #kiddo-concept .kb-art { font-size:48px; } #kiddo-concept .kb-formrow { grid-template-columns:1fr; } #kiddo-concept .kb-chore { padding:13px; } #kiddo-concept h1 { font-size:25px; } }
+@media(prefers-reduced-motion:reduce) { #kiddo-concept .kb-fill { transition:none; } }
+</style>
+<div id="kiddo-concept">
+ <div class="kb-app" aria-label="Kiddoboard tablet app concept">
+  <header class="kb-top">
+   <div><div class="kb-brand"><span class="kb-brandmark"><i data-lucide="sprout" aria-hidden="true"></i></span>kiddo<span style="font-weight:400">board</span></div><div class="kb-caption" style="margin-top:4px">Little steps. Big growth.</div></div>
+   <div class="kb-profile"><span class="kb-avatar" aria-hidden="true">🦊</span><div><strong>Alex</strong><div class="kb-caption">My space</div></div></div>
+  </header>
+  <div class="kb-shell">
+   <nav class="kb-side" aria-label="App screens">
+    <button data-screen="today" aria-pressed="true"><i data-lucide="sun" aria-hidden="true"></i>Today</button>
+    <button data-screen="week" aria-pressed="false"><i data-lucide="calendar-days" aria-hidden="true"></i>My week</button>
+    <button data-screen="wallet" aria-pressed="false"><i data-lucide="wallet" aria-hidden="true"></i>My points</button>
+    <button data-screen="parent" aria-pressed="false" class="kb-parent"><i data-lucide="shield-check" aria-hidden="true"></i>Parent</button>
+   </nav>
+   <main class="kb-main"><div id="kb-view"></div><p class="kb-live" id="kb-live" role="status" aria-live="polite"></p></main>
+  </div>
+  <footer class="kb-demo"><span>DESIGN PREVIEW · Sample family · Tuesday, December 8</span><span>Parent access is unlocked for this preview</span></footer>
+ </div>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('kiddo-concept');
+ const view=root.querySelector('#kb-view');
+ const notice=root.querySelector('#kb-live');
+ const defaults=[
+  {id:1,title:'Make my bed',time:'7:30 AM',icon:'🛏️',points:10,status:'completed'},
+  {id:2,title:'Brush my teeth',time:'7:45 AM',icon:'🪥',points:10,status:'completed'},
+  {id:3,title:'Read for 20 minutes',time:'4:00 PM',icon:'📚',points:15,status:'pending'},
+  {id:4,title:'Feed the pets',time:'5:00 PM',icon:'🐾',points:10,status:'todo'},
+  {id:5,title:'Put my toys away',time:'7:00 PM',icon:'🧸',points:10,status:'todo'}
+ ];
+ let screen='today',day=1,editor=false;
+ let chores=defaults.map(c=>({...c}));
+ let entries=[{label:'Starting balance',amount:120,detail:'Before today'},{label:'Make my bed',amount:10,detail:'Today · Approved'},{label:'Brush my teeth',amount:10,detail:'Today · Approved'}];
+ const saved=window.openai?.widgetState?.privateContent;
+ if(saved && Array.isArray(saved.chores) && saved.chores.length<50 && Array.isArray(saved.entries) && saved.entries.length<100){
+  const valid=saved.chores.every(c=>Number.isFinite(c.id)&&typeof c.title==='string'&&typeof c.time==='string'&&typeof c.icon==='string'&&Number.isInteger(c.points)&&c.points>=0&&['todo','pending','completed'].includes(c.status));
+  if(valid && saved.entries.every(e=>typeof e.label==='string'&&Number.isFinite(e.amount)&&typeof e.detail==='string')) { chores=saved.chores;entries=saved.entries; }
+  if(['today','week','wallet','parent'].includes(saved.screen)) screen=saved.screen;
+ }
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const balance=()=>entries.reduce((a,e)=>a+e.amount,0);
+ const pending=()=>chores.filter(c=>c.status==='pending').reduce((a,c)=>a+c.points,0);
+ const done=()=>chores.filter(c=>c.status==='completed').length;
+ function save(){window.openai?.setWidgetState?.({modelContent:{screen,confirmedPoints:balance(),pendingPoints:pending(),completedChores:done()},privateContent:{screen,chores,entries}})?.catch(()=>{});}
+ function wallet(){return `<section class="kb-wallet"><span aria-hidden="true">✦</span> MY POINTS<div class="kb-balance">${balance()}</div><p>points available</p><small>${pending()} points awaiting approval</small><button data-go="wallet">View my wallet →</button></section>`;}
+ function row(c,locked=false,parent=false){
+  const status=c.status==='completed'?'Completed':c.status==='pending'?'Awaiting approval':'To do';
+  let action='';
+  if(!locked && !parent){
+   action=c.status==='todo'?`<button class="kb-primary" data-complete="${c.id}">I'm done</button>`:c.status==='pending'?`<button class="kb-action" data-restart="${c.id}">Restart</button>`:`<button class="kb-action" data-request="${c.id}" ${c.restart?'disabled':''}>${c.restart?'Restart requested':'Ask to restart'}</button>`;
+  }
+  if(parent) action=c.restart?`<button class="kb-primary" data-confirmrestart="${c.id}">Confirm restart</button>`:`<button class="kb-primary" data-approve="${c.id}">Approve</button><button class="kb-action" data-return="${c.id}">Redo</button>`;
+  return `<article class="kb-chore"><span class="kb-taskicon" aria-hidden="true">${esc(c.icon)}</span><div class="kb-taskbody"><h3>${esc(c.title)}</h3><small>${esc(c.time)} · ${c.points?'✦ '+c.points+' points':'No points'}</small><span class="kb-status ${c.status==='pending'?'kb-pending':''}">${locked?'Read only · ':''}${status}</span></div>${action}</article>`;
+ }
+ function render(){
+  root.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.screen===screen)));
+  if(screen==='today')view.innerHTML=`<div class="kb-heading"><div><p class="kb-caption">Tuesday, December 8</p><h1 style="margin-top:8px">Hey Alex, let's grow! 🌱</h1><p class="kb-muted">A little helping makes a happy home.</p></div></div><div class="kb-columns"><div><section class="kb-hero"><div style="flex:1"><p class="kb-caption">YOUR DAILY ADVENTURE</p><h2>${done()===chores.length?'You did it!':'One little step at a time'}</h2><p>${done()} of ${chores.length} chores approved</p><div class="kb-track" role="progressbar" aria-label="Approved chores" aria-valuenow="${done()}" aria-valuemin="0" aria-valuemax="${chores.length}"><div class="kb-fill" style="width:${done()/chores.length*100}%"></div></div></div><span class="kb-art" aria-hidden="true">🪴</span></section><div class="kb-section-label"><h2>Today's chores</h2><small class="kb-muted">You’ve got this</small></div><div class="kb-list">${chores.map(c=>row(c)).join('')}</div></div><aside class="kb-aside">${wallet()}<section class="kb-note"><span aria-hidden="true">🌼</span><strong>Every little bit counts.</strong>Helping out is something to feel good about.</section></aside></div>`;
+  if(screen==='week'){
+   const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+   let content=day===1?chores.map(c=>row(c)).join(''):day===0?defaults.slice(0,3).map(c=>row({...c,status:'completed'},true)).join(''):defaults.filter(c=>c.id!==3).map(c=>row({...c,status:'todo'},true).replaceAll('Read only · To do','Upcoming')).join('');
+   view.innerHTML=`<div class="kb-heading"><div><p class="kb-caption">DECEMBER 7–13</p><h1 style="margin-top:8px">A week of little wins</h1><p class="kb-muted">${day===0?'Past days are locked. Your history stays safe.':day===1?'Today is ready for you.':'A peek at what’s coming up.'}</p></div></div><div class="kb-days" aria-label="Choose a day">${days.map((d,i)=>`<button data-day="${i}" aria-pressed="${day===i}">${d}<b>${i+7}</b>${i===0?'Locked':i===1?'Today':'Soon'}</button>`).join('')}</div><div class="kb-section-label"><h2>${days[day]}, December ${day+7}</h2><small class="kb-muted">${day===1?'Today':'Read only'}</small></div><div class="kb-list">${content}</div>`;
+  }
+  if(screen==='wallet')view.innerHTML=`<div class="kb-heading"><div><p class="kb-caption">ALEX’S WALLET</p><h1 style="margin-top:8px">Look what you've earned ✦</h1><p class="kb-muted">Your little efforts add up.</p></div></div><div class="kb-columns"><div><section class="kb-wallet"><p>Available points</p><div class="kb-balance">${balance()} <span style="font-size:20px;letter-spacing:0">points</span></div><small>Plus ${pending()} pending parent approval</small></section><section class="kb-ledger"><h2>Points history</h2>${[...entries].reverse().map(e=>`<div class="kb-entry"><div>${esc(e.label)}<small>${esc(e.detail)}</small></div><strong>${e.amount>=0?'+':''}${e.amount}</strong></div>`).join('')}</section></div><aside class="kb-note" style="margin:0"><span aria-hidden="true">🪙</span><strong>Your own little wallet</strong>Only approved points are available. A parent can help you use them for family rewards.</aside></div>`;
+  if(screen==='parent'){
+   const awaiting=chores.filter(c=>c.status==='pending'||c.restart);
+   view.innerHTML=`<div class="kb-heading"><div><p class="kb-caption">PARENT SPACE · PREVIEW UNLOCKED</p><h1 style="margin-top:8px">A happy home, together</h1><p class="kb-muted">Review Alex's progress and celebrate the effort.</p></div><button class="kb-primary" data-editor>${editor?'Close editor':'+ Add chore'}</button></div>${editor?`<form class="kb-form" id="kb-editor"><h2>New chore for Alex</h2><label>Chore title<input name="title" maxlength="70" required placeholder="e.g. Water the plants"></label><div class="kb-formrow"><label>Time<input name="time" type="time" required value="17:30"></label><label>Points (optional)<input name="points" type="number" min="0" max="1000" step="1" placeholder="0"></label></div><label>Repeats<select name="repeat"><option>Daily</option><option>Weekdays</option><option>Just today</option></select></label><small class="kb-muted">Parent approval required. Preview adds today's occurrence only.</small><button class="kb-primary" type="submit">Save chore</button></form>`:''}<div class="kb-hero"><div><p class="kb-caption">🦊 ALEX’S DAY</p><h2>${done()} of ${chores.length} chores approved</h2><p>${balance()} points available · ${pending()} points pending</p></div><span class="kb-art" aria-hidden="true">🏡</span></div><div class="kb-section-label"><h2>Needs your review</h2><small class="kb-muted">${awaiting.length} requests</small></div><div class="kb-list">${awaiting.length?awaiting.map(c=>row(c,false,true)).join(''):'<div class="kb-empty">All caught up. Nothing waiting for review. 🌿</div>'}</div><section class="kb-ledger"><div class="kb-section-label"><h2>Alex’s wallet</h2><button data-go="wallet">View history →</button></div><p class="kb-muted">${balance()} confirmed points · All adjustments keep a history.</p></section>`;
+  }
+  if(globalThis.lucide)globalThis.lucide.createIcons({attrs:{width:19,height:19}});
+ }
+ root.addEventListener('click',event=>{
+  const b=event.target.closest('button');if(!b||!root.contains(b)||b.type==='submit'&&b.closest('form'))return;
+  let message='';
+  if(b.dataset.screen){screen=b.dataset.screen;editor=false;}
+  if(b.dataset.go)screen=b.dataset.go;
+  if(b.dataset.day!==undefined)day=Number(b.dataset.day);
+  if(b.hasAttribute('data-editor'))editor=!editor;
+  const action=['complete','restart','request','approve','return','confirmrestart'].find(a=>b.dataset[a]!==undefined);
+  if(action){
+   const c=chores.find(c=>c.id===Number(b.dataset[action]));if(!c)return;
+   if(action==='complete'&&c.status==='todo'){c.status='pending';message='Nice work! Waiting for a parent to approve.';}
+   if(action==='restart'&&c.status==='pending'){c.status='todo';message='Ready to try again. No points have changed.';}
+   if(action==='request'&&c.status==='completed'){c.restart=true;message='Restart requested. A parent must confirm the points reversal.';}
+   if(action==='approve'&&screen==='parent'&&c.status==='pending'){c.status='completed';if(c.points)entries.push({label:c.title,amount:c.points,detail:'Today · Approved'});message=c.points?`${c.points} points added to Alex’s wallet.`:'Chore approved.';}
+   if(action==='return'&&screen==='parent'&&c.status==='pending'){c.status='todo';message='Sent back to Alex to try again.';}
+   if(action==='confirmrestart'&&screen==='parent'&&c.status==='completed'&&c.restart){c.status='todo';c.restart=false;if(c.points)entries.push({label:'Restart: '+c.title,amount:-c.points,detail:'Today · Parent confirmed reversal'});message='Chore reopened and original award reversed.';}
+  }
+  render();notice.textContent=message;save();
+ });
+ root.addEventListener('submit',event=>{
+  if(event.target.id!=='kb-editor')return;event.preventDefault();
+  const data=new FormData(event.target),title=String(data.get('title')).trim(),points=Number(data.get('points')||0),time=String(data.get('time'));
+  if(!title||!Number.isInteger(points)||points<0||points>1000||!/^\d{2}:\d{2}$/.test(time))return;
+  const [h,m]=time.split(':').map(Number);
+  chores.push({id:Math.max(...chores.map(c=>c.id))+1,title,points,time:`${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`,icon:'🌱',status:'todo'});
+  editor=false;render();notice.textContent='Chore added to Alex’s sample day.';save();
+ });
+ render();
+ window.addEventListener('openai:set_globals',event=>{
+  const incoming=event.detail?.globals?.widgetState?.privateContent;
+  if(incoming&&['today','week','wallet','parent'].includes(incoming.screen)){screen=incoming.screen;render();}
+ });
+ if(globalThis.Tweak){const design={radius:26};const app=root.querySelector('.kb-app');const tweak=new Tweak({container:app,onChange:()=>{app.style.borderRadius=design.radius+'px';}});tweak.addSlider(design,'radius',{label:'App corner radius',min:0,max:32,unit:'px'});}
+})();
+</script>
